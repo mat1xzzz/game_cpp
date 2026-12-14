@@ -10,7 +10,7 @@ class Player
         Player(float x,float y);
         void Update(float deltaTime);
         void Draw() const;
-        void SetSpeed(float newSpeed);
+        void setSpeed(float newSpeed);
         void loadSprite(const char* path);
         void unloadSprite();
 };

@@ -8,8 +8,8 @@ int main()
     SetTargetFPS(60);
 
     Player player(480.0f, 300.0f);
-    player.SetSpeed(240.0f);
-    player.loadSprite("assets/broky.png");
+    player.setSpeed(240.0f);
+    player.loadSprite("assets/character.png");
 
     while (!WindowShouldClose())
     {

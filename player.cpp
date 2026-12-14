@@ -16,13 +16,13 @@ void Player::Update(float deltaTime)
     position.x += direction.x * speed * deltaTime;
     position.y += direction.y * speed * deltaTime;
 }
-void Player::SetSpeed(float newSpeed)
+void Player::setSpeed(float newSpeed)
 {
     speed = newSpeed;
 }
 void Player::Draw() const
 {
-    Rectangle source{0.0f,0.0f,texture.width,texture.height};
+    Rectangle source(0.0f, 0.0f, static_cast<float>(texture.width), static_cast<float>(texture.height));
     Rectangle dest{position.x,position.y,size,size};
     DrawTexturePro(texture, source, dest, {0.0f, 0.0f}, 0.0f, WHITE);
 }
