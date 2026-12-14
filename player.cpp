@@ -1,0 +1,21 @@
+#include "Player.hpp"
+#include <cmath>
+
+void Player::Update(float deltaTime)
+{
+    Vector2 direction{0.0f, 0.0f};
+    if (IsKeyDown(KEY_D) || IsKeyDown(KEY_RIGHT)) direction.x += 1.0f;
+    if (IsKeyDown(KEY_A) || IsKeyDown(KEY_LEFT))  direction.x -= 1.0f;
+    if (IsKeyDown(KEY_S) || IsKeyDown(KEY_DOWN))  direction.y += 1.0f;
+    if (IsKeyDown(KEY_W) || IsKeyDown(KEY_UP))    direction.y -= 1.0f;
+
+    position.x += direction.x * speed * deltaTime;
+    position.y += direction.y * speed * deltaTime;
+}
+Player::Player(float x,float y) : position{x,y}
+{
+}
+void Player::Draw() const
+{
+    DrawRectangle(position.x, position.y, size, size, SKYBLUE);
+}
