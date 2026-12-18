@@ -11,15 +11,15 @@ int main()
     //players constructors and init
     Player player(80.0f, 80.0f);
     player.SetSpeed(300.0f);
-    player.LoadSprite("assets/player.png");
+    player.LoadSprite("character.png");
 
     Player player2(100.0f, 100.0f);
     player2.SetSpeed(100.0f);
-    player2.LoadSprite("assets/player.png");
+    player2.LoadSprite("mummy.png");
 
     Enemy enemy1(240.0f,240.0f);
     enemy1.SetSpeed(10.0f);
-    enemy1.LoadSprite("assets/enemy.png");
+    enemy1.LoadSprite("skeleton.gif");
 
     while (!WindowShouldClose())
     {
