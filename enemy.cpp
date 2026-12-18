@@ -1,19 +1,19 @@
 #include "Enemy.hpp"
 #include <cmath>
 
-enemy::Enemy (float x, float y) : position{x,y}
+Enemy::Enemy (float x, float y) : position{x,y}
 {
 
 }
 
-void enemy::Update(float deltaTime)
+void Enemy::Update(float deltaTime)
 {
     Vector2 direction{0.0f, 1.0f};
     position.x += direction.x * speed * deltaTime;
     position.y += direction.y * speed * deltaTime;
 }
 
-void enemy::Draw() const
+void Enemy::Draw() const
 {
     Rectangle source{0.0f, 0.0f, 
         static_cast<float>(textura.width), 
@@ -24,17 +24,17 @@ void enemy::Draw() const
     DrawTexturePro(textura,source, destination, Vector2{0.0f,0.0f}, 0.0f, WHITE);
 }
 
-void enemy::SetSpeed(float newSpeed)
+void Enemy::SetSpeed(float newSpeed)
 {
     speed = newSpeed;
 }
 
-void enemy::LoadSprite(const char* path)
+void Enemy::LoadSprite(const char* path)
 {
     textura = LoadTexture(path);
 }
 
-void enemy::UnloadSprite()
+void Enemy::UnloadSprite()
 {
     UnloadTexture(textura);
 }
