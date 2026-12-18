@@ -1,16 +1,20 @@
 #include "vendor/raylib/raylib.h"
+
 class Player
 {
-    private:
-        Vector2 position;
-        float size = 100.0f;
-        float speed = 0.0f;
-        Texture2D texture;
-    public:
-        Player(float x,float y);
-        void Update(float deltaTime);
-        void Draw() const;
-        void setSpeed(float newSpeed);
-        void loadSprite(const char* path);
-        void unloadSprite();
+private:
+    Vector2 position;
+    float speed = 240.0f;
+    float size = 128.0f;
+    Texture2D textura{};
+public:
+    Player(float x, float y);
+    void Update(float deltaTime);
+    void Draw() const;
+    void SetSpeed(float newSpeed);
+
+    void LoadSprite(const char* path);
+    void UnloadSprite();
+    void GetScreenWidth();
+    void GetScreenHeight();
 };
